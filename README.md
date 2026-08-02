@@ -1,2 +1,1196 @@
-# DefinitelyProductive
-Development log for Definitely Productive, a satirical office-life strategy game.
+Pasted text(333).txt
+Document
+Add the link into the games html so the user can go to the github page
+they need to look the same. the buttons are not the same
+anything i need to add? I need to make a repository for defeinite productive so i can start logging work here
+
+Added the Definitely Productive GitHub link using the same styling as the State of Dissent link.
+
+games.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Games | Tiny Rebellion Studios</title>
+
+  <meta
+    name="description"
+    content="Independent game projects from Tiny Rebellion Studios, including Definitely Productive and State of Dissent."
+  />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #0d0d0d;
+      --card: #151515;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --orange: #ff6a1a;
+      --gold: #ffcc4d;
+      --green: #65d28b;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 170, 70, 0.28);
+      --shadow: 0 20px 60px rgba(255, 106, 26, 0.14);
+      --shadow-soft: 0 16px 42px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(255, 106, 26, 0.18), transparent 34%),
+        radial-gradient(circle at 82% 72%, rgba(255, 204, 77, 0.07), transparent 24%),
+        var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .page-hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 96px 24px 58px;
+      text-align: center;
+    }
+
+    .eyebrow,
+    .section-kicker,
+    .project-type {
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+    }
+
+    .page-hero h1 {
+      margin-bottom: 24px;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.16rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 800;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 68px 24px;
+    }
+
+    .section-heading {
+      max-width: 790px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .feature-project {
+      padding: 40px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 204, 77, 0.08),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid rgba(255, 204, 77, 0.2);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-top {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .phone-stack {
+      position: relative;
+      height: 410px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(255, 204, 77, 0.15), transparent 58%),
+        #15120a;
+      border: 1px solid rgba(255, 204, 77, 0.18);
+      border-radius: 24px;
+    }
+
+    .phone-stack img {
+      position: absolute;
+      width: 180px;
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .phone-stack .left {
+      left: 4%;
+      top: 55px;
+      transform: rotate(-5deg);
+    }
+
+    .phone-stack .center {
+      left: 50%;
+      top: 15px;
+      z-index: 2;
+      width: 210px;
+      transform: translateX(-50%);
+    }
+
+    .phone-stack .right {
+      right: 4%;
+      top: 55px;
+      transform: rotate(5deg);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      color: #d7ffdf;
+      background: rgba(101, 210, 139, 0.11);
+      border: 1px solid rgba(101, 210, 139, 0.25);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(101, 210, 139, 0.75);
+    }
+
+    .feature-copy h2 {
+      margin: 14px 0 18px;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0 0;
+      list-style: none;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      margin-right: 10px;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .loop-card {
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .loop-card img {
+      max-height: 330px;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.48));
+    }
+
+    .loop-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+    }
+
+    .loop-card p {
+      color: var(--muted);
+    }
+
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .system-card {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      align-items: center;
+      gap: 28px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .system-card img {
+      max-height: 330px;
+      margin: auto;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.48));
+    }
+
+    .system-card h3 {
+      margin: 8px 0 10px;
+      font-size: 1.55rem;
+    }
+
+    .system-card p {
+      color: var(--muted);
+    }
+
+    .dissent-section {
+      margin-top: 30px;
+      margin-bottom: 68px;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255, 106, 26, 0.16), transparent 34%),
+        linear-gradient(145deg, rgba(255, 106, 26, 0.07), rgba(255, 255, 255, 0.018));
+      border: 1px solid rgba(255, 106, 26, 0.22);
+      border-radius: 32px;
+      box-shadow: 0 24px 70px rgba(255, 106, 26, 0.12);
+    }
+
+    .dissent-section .section-heading {
+      max-width: 900px;
+    }
+
+    .dissent-section .section-heading h2 {
+      font-size: clamp(2.7rem, 5.5vw, 4.6rem);
+    }
+
+    .dissent-section .section-kicker {
+      text-shadow: 0 0 20px rgba(255, 106, 26, 0.45);
+    }
+
+    .dissent-feature {
+      padding: 40px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 106, 26, 0.19),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid rgba(255, 106, 26, 0.34);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dissent-hero {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .dissent-main-image {
+      overflow: hidden;
+      border: 1px solid rgba(255, 106, 26, 0.2);
+      border-radius: 24px;
+      background: #140b08;
+    }
+
+    .dissent-main-image img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .dissent-copy h2 {
+      margin: 12px 0 16px;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .dissent-copy p {
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .status-muted {
+      display: inline-flex;
+      margin-top: 20px;
+      padding: 7px 11px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .github-link span {
+      color: var(--orange);
+      font-size: 1.1rem;
+    }
+
+    .github-link:hover {
+      color: var(--orange);
+      transform: translateX(2px);
+    }
+
+    .dissent-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .dissent-card {
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.025)
+      );
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dissent-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dissent-card-copy {
+      padding: 22px;
+    }
+
+    .dissent-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.35rem;
+    }
+
+    .dissent-card p {
+      color: var(--muted);
+    }
+
+    .dissent-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.055),
+        rgba(255, 255, 255, 0.02)
+      );
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .gallery-card span {
+      display: block;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 950px) {
+      nav {
+        display: none;
+      }
+
+      .feature-top,
+      .dissent-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-grid,
+      .systems-grid,
+      .dissent-showcase,
+      .dissent-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-stack {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        padding: 14px 18px;
+      }
+
+      .brand span {
+        font-size: 0.76rem;
+      }
+
+      .page-hero,
+      section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .feature-project,
+      .dissent-feature {
+        padding: 22px;
+      }
+
+      .phone-stack img {
+        width: 135px;
+      }
+
+      .phone-stack .center {
+        width: 160px;
+      }
+
+      .phone-stack {
+        height: 310px;
+      }
+
+      .system-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="Images/LogoIcon-removebg.png" alt="Tiny Rebellion Studios icon" />
+        <span>Tiny Rebellion Studios</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html#projects">Projects</a>
+        <a href="apps.html">Apps</a>
+        <a href="index.html#principles">Studio</a>
+        <a href="index.html#privacy">Privacy</a><a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Games</p>
+
+      <h1>Stories shaped by systems and choices.</h1>
+
+      <p>
+        Independent game projects built around work, pressure, consequence,
+        survival, and the choices people make inside systems larger than
+        themselves.
+      </p>
+
+      <a class="button" href="index.html#projects">
+        <span aria-hidden="true">←</span>
+        <span>Back to Studio Projects</span>
+      </a>
+    </section>
+
+    <section id="definitely-productive">
+      <div class="feature-project">
+        <div class="feature-top">
+          <div
+            class="phone-stack"
+            aria-label="Definitely Productive game preview"
+          >
+            <img
+              class="left"
+              src="Images/DP-DayOne.png"
+              alt="Definitely Productive day one screen"
+            />
+
+            <img
+              class="center"
+              src="Images/DP-MainScreen.png"
+              alt="Definitely Productive main screen"
+            />
+
+            <img
+              class="right"
+              src="Images/DP-MandatoryMeeting.png"
+              alt="Definitely Productive mandatory meeting event"
+            />
+          </div>
+
+          <div class="feature-copy">
+            <div class="status">
+              <span class="dot"></span>
+              In development
+            </div>
+
+            <h2>Definitely Productive</h2>
+
+            <p>
+              A satirical office-life game about surviving the workweek,
+              managing energy and stress, completing enough work to stay
+              employed, and climbing a deeply questionable corporate ladder.
+            </p>
+
+            <ul class="feature-list">
+              <li>Choose how to spend each workday</li>
+              <li>Balance production, visibility, stress, and energy</li>
+              <li>Respond to office events and interruptions</li>
+              <li>Face end-of-day and weekly performance reviews</li>
+              <li>Manage housing, transportation, and life outside work</li>
+            </ul>
+
+            <div class="project-actions">
+              <a
+                class="github-link"
+                href="https://github.com/jwellman1307/DefinitelyProductive"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View development on GitHub
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <span class="section-kicker">The Workday Loop</span>
+
+        <h2>Start the day, make choices, and live with the result.</h2>
+
+        <p>
+          The core loop moves from planning the workday through action cards
+          and into an end-of-day review.
+        </p>
+      </div>
+
+      <div class="loop-grid">
+        <article class="loop-card">
+          <img
+            src="Images/DP-StartWorkday.png"
+            alt="Start workday screen"
+            loading="lazy"
+          />
+
+          <h3>Start the Workday</h3>
+
+          <p>
+            Review priorities, available actions, and what the day is asking
+            from the player.
+          </p>
+        </article>
+
+        <article class="loop-card">
+          <img
+            src="Images/DP-DeepWork.png"
+            alt="Deep work event"
+            loading="lazy"
+          />
+
+          <h3>Choose an Action</h3>
+
+          <p>
+            Spend limited time on productive work, visibility, favors,
+            meetings, and other office pressures.
+          </p>
+        </article>
+
+        <article class="loop-card">
+          <img
+            src="Images/DP-EndDayOne.png"
+            alt="End of day summary"
+            loading="lazy"
+          />
+
+          <h3>Review the Consequences</h3>
+
+          <p>
+            See how choices affected performance, stress, energy, reputation,
+            and progress.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <span class="section-kicker">Life Systems</span>
+
+        <h2>The job is only part of the problem.</h2>
+
+        <p>
+          Housing and transportation decisions connect the office loop to the
+          character's money, reputation, and daily starting conditions.
+        </p>
+      </div>
+
+      <div class="systems-grid">
+        <article class="system-card">
+          <img
+            src="Images/DP-Housing.png"
+            alt="Definitely Productive housing screen"
+            loading="lazy"
+          />
+
+          <div>
+            <span class="project-type">Housing</span>
+            <h3>Trade comfort for cost.</h3>
+            <p>
+              Housing choices affect expenses and the conditions the player
+              begins each day with.
+            </p>
+          </div>
+        </article>
+
+        <article class="system-card">
+          <img
+            src="Images/DP-Transportation.png"
+            alt="Definitely Productive transportation screen"
+            loading="lazy"
+          />
+
+          <div>
+            <span class="project-type">Transportation</span>
+            <h3>Getting to work has consequences.</h3>
+            <p>
+              Transportation affects money, visibility, reputation, and the
+              daily routine.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="state-of-dissent" class="dissent-section">
+      <div class="section-heading">
+        <span class="section-kicker">State of Dissent</span>
+
+        <h2>Ordinary choices under extraordinary pressure.</h2>
+
+        <p>
+          A long-term narrative survival game about work, family, resistance,
+          limited time, and the consequences of trying to live inside an
+          increasingly hostile system.
+        </p>
+      </div>
+
+      <div class="dissent-feature">
+        <div class="dissent-hero">
+          <div class="dissent-main-image">
+            <img
+              src="Images/SOD-Plaza.png"
+              alt="State of Dissent city plaza"
+            />
+          </div>
+
+          <div class="dissent-copy">
+            <span class="project-type">Narrative Survival Game</span>
+
+            <h2>Live inside the pressure.</h2>
+
+            <p>
+              State of Dissent combines exploration, conversation, daily
+              survival, and personal obligation. The player moves through a
+              city where ordinary routines, family relationships, and growing
+              political pressure all compete for limited time and attention.
+            </p>
+
+            <span class="status-muted">Long-term development</span>
+
+            <div class="project-actions">
+              <a
+                class="github-link"
+                href="https://github.com/jwellman1307/State-of-Dissent-DevLog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View development on GitHub
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dissent-showcase">
+          <article class="dissent-card">
+            <img
+              src="Images/SOD-TalkingToGrandpa.png"
+              alt="State of Dissent conversation with Grandpa"
+              loading="lazy"
+            />
+
+            <div class="dissent-card-copy">
+              <h3>Personal choices under public pressure</h3>
+
+              <p>
+                Conversations place family, obligation, and survival beside
+                the larger conflict unfolding around the player.
+              </p>
+            </div>
+          </article>
+
+          <article class="dissent-card">
+            <img
+              src="Images/SOD-HubMap.png"
+              alt="State of Dissent city hub map"
+              loading="lazy"
+            />
+
+            <div class="dissent-card-copy">
+              <h3>A city shaped by daily decisions</h3>
+
+              <p>
+                The hub map connects work, home, public spaces, and the places
+                where the player chooses to spend limited time.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="dissent-gallery">
+          <article class="gallery-card">
+            <img
+              src="Images/SOD-Residential.png"
+              alt="State of Dissent residential district"
+              loading="lazy"
+            />
+            <span>Residential district</span>
+          </article>
+
+          <article class="gallery-card">
+            <img
+              src="Images/SOD-LivingRoom.png"
+              alt="State of Dissent living room and inventory"
+              loading="lazy"
+            />
+            <span>Home and inventory systems</span>
+          </article>
+
+          <article class="gallery-card">
+            <img
+              src="Images/SOD-Night.png"
+              alt="State of Dissent city at night"
+              loading="lazy"
+            />
+            <span>Nighttime atmosphere</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Tiny Rebellion Studios. Independently designed and developed.
+  </footer>
+</body>
+</html>
+games.html
+HTML
+Write me a readme for Definitely Productive
+
+Here is a complete README for the Definitely Productive repository:
+
+README.md
+
+It covers the game concept, current status, gameplay loop, key systems, development goals, tools, dev log purpose, studio information, and ownership notice. 
+
+README.md
+Document
+include images i uploaded here in the read me
+
+I added all of the uploaded repository images to the README and organized them into gameplay, events, progression, life systems, and character-selection sections.
+
+README.md
+
+README.md
+Document
+
+Library
+/
+README.md
+Definitely Productive
+
+Definitely Productive is a satirical office-life strategy game about surviving the workweek, managing competing priorities, and climbing a deeply questionable corporate ladder.
+
+The player must balance productivity, visibility, stress, energy, reputation, money, and life outside of work while dealing with meetings, interruptions, coworkers, performance reviews, and the everyday pressure to appear productive.
+
+Project Status
+
+Definitely Productive is currently in development.
+
+The core gameplay loop is functional and includes:
+
+Starting and completing workdays
+Choosing from limited daily actions
+Managing production, visibility, stress, and energy
+Responding to office events and interruptions
+Reviewing end-of-day results
+Completing weekly performance reviews
+Managing housing and transportation choices
+Progressing through an office career ladder
+
+Additional content, balancing, visuals, and progression systems are still being developed.
+
+Core Gameplay Loop
+
+Each workday gives the player a limited number of actions.
+
+The player chooses how to spend those actions on productive work, visibility, favors, meetings, recovery, and other office pressures. Every choice affects the character's stats and long-term progress.
+
+At the end of each day, the player reviews the consequences of those decisions. At the end of the week, overall performance determines whether the player is moving toward promotion, falling behind, or putting their job at risk.
+
+Key Systems
+Workday Decisions
+
+Players must decide how to use limited time while unexpected events compete for attention.
+
+Performance and Promotion
+
+Production and visibility both affect career progression. Working hard is not always enough, but looking busy without producing results can also create problems.
+
+Stress and Energy
+
+Office pressure, meetings, reprimands, and personal decisions affect the player's ability to keep going throughout the week.
+
+Housing and Transportation
+
+Life outside the office affects money, reputation, daily starting conditions, and the player's available choices.
+
+Career Progression
+
+The player begins near the bottom of the corporate ladder and works toward increasingly absurd positions, responsibilities, and expectations.
+
+Development Goals
+
+The current development focus is to:
+
+Finish and balance the core gameplay loop
+Expand the event and action card library
+Complete the housing, transportation, and economy systems
+Improve progression and promotion requirements
+Replace remaining placeholder visuals
+Add more consequences, office situations, and player choices
+Prepare a polished playable release
+Built With
+Android Studio
+Kotlin
+Jetpack Compose
+Screenshots
+Main Gameplay
+
+<p align="center"> <img src="Images/DP-MainScreen.png" alt="Definitely Productive main gameplay screen" width="32%" /> <img src="Images/DP-DayOne.png" alt="Definitely Productive day one screen" width="32%" /> <img src="Images/DP-StartWorkday.png" alt="Definitely Productive start workday screen" width="32%" /> </p>
+
+Decisions and Events
+
+<p align="center"> <img src="Images/DP-DeepWork.png" alt="Deep work action" width="32%" /> <img src="Images/DP-MandatoryMeeting.png" alt="Mandatory meeting event" width="32%" /> <img src="Images/QuickFavor.png" alt="Quick favor event" width="32%" /> </p>
+
+Daily Results and Progression
+
+<p align="center"> <img src="Images/DP-EndDayOne.png" alt="End of day results" width="32%" /> <img src="Images/Contribution.png" alt="Player contribution screen" width="32%" /> <img src="Images/AllPositionsFilled.png" alt="All positions filled screen" width="32%" /> </p>
+
+Life Outside Work
+
+<p align="center"> <img src="Images/DP-Housing.png" alt="Housing system" width="32%" /> <img src="Images/DP-Transportation.png" alt="Transportation system" width="32%" /> <img src="Images/LoadGame.png" alt="Load game screen" width="32%" /> </p>
+
+Character Selection
+
+<p align="center"> <img src="Images/SelectEmployee.png" alt="Employee selection screen" width="45%" /> </p>
+
+Development Log
+
+This repository will be used to document progress, design changes, new systems, balancing decisions, screenshots, and major development milestones.
+
+About Tiny Rebellion Studios
+
+Definitely Productive is independently designed and developed by Tiny Rebellion Studios.
+
+Website: https://tinyrebellionstudios.com
+GitHub: https://github.com/jwellman1307
+
+License
+
+All code, writing, artwork, characters, concepts, and game assets are the property of Tiny Rebellion Studios unless otherwise stated.
+
+No permission is granted to copy, redistribute, modify, or commercially use this project or its assets.
+
+Library
+/
+README.md
+Definitely Productive
+
+Definitely Productive is a satirical office-life strategy game about surviving the workweek, managing competing priorities, and climbing a deeply questionable corporate ladder.
+
+The player must balance productivity, visibility, stress, energy, reputation, money, and life outside of work while dealing with meetings, interruptions, coworkers, performance reviews, and the everyday pressure to appear productive.
+
+Project Status
+
+Definitely Productive is currently in development.
+
+The core gameplay loop is functional and includes:
+
+Starting and completing workdays
+Choosing from limited daily actions
+Managing production, visibility, stress, and energy
+Responding to office events and interruptions
+Reviewing end-of-day results
+Completing weekly performance reviews
+Managing housing and transportation choices
+Progressing through an office career ladder
+
+Additional content, balancing, visuals, and progression systems are still being developed.
+
+Core Gameplay Loop
+
+Each workday gives the player a limited number of actions.
+
+The player chooses how to spend those actions on productive work, visibility, favors, meetings, recovery, and other office pressures. Every choice affects the character's stats and long-term progress.
+
+At the end of each day, the player reviews the consequences of those decisions. At the end of the week, overall performance determines whether the player is moving toward promotion, falling behind, or putting their job at risk.
+
+Key Systems
+Workday Decisions
+
+Players must decide how to use limited time while unexpected events compete for attention.
+
+Performance and Promotion
+
+Production and visibility both affect career progression. Working hard is not always enough, but looking busy without producing results can also create problems.
+
+Stress and Energy
+
+Office pressure, meetings, reprimands, and personal decisions affect the player's ability to keep going throughout the week.
+
+Housing and Transportation
+
+Life outside the office affects money, reputation, daily starting conditions, and the player's available choices.
+
+Career Progression
+
+The player begins near the bottom of the corporate ladder and works toward increasingly absurd positions, responsibilities, and expectations.
+
+Development Goals
+
+The current development focus is to:
+
+Finish and balance the core gameplay loop
+Expand the event and action card library
+Complete the housing, transportation, and economy systems
+Improve progression and promotion requirements
+Replace remaining placeholder visuals
+Add more consequences, office situations, and player choices
+Prepare a polished playable release
+Built With
+Android Studio
+Kotlin
+Jetpack Compose
+Screenshots
+Main Gameplay
+
+<p align="center"> <img src="Images/DP-MainScreen.png" alt="Definitely Productive main gameplay screen" width="32%" /> <img src="Images/DP-DayOne.png" alt="Definitely Productive day one screen" width="32%" /> <img src="Images/DP-StartWorkday.png" alt="Definitely Productive start workday screen" width="32%" /> </p>
+
+Decisions and Events
+
+<p align="center"> <img src="Images/DP-DeepWork.png" alt="Deep work action" width="32%" /> <img src="Images/DP-MandatoryMeeting.png" alt="Mandatory meeting event" width="32%" /> <img src="Images/QuickFavor.png" alt="Quick favor event" width="32%" /> </p>
+
+Daily Results and Progression
+
+<p align="center"> <img src="Images/DP-EndDayOne.png" alt="End of day results" width="32%" /> <img src="Images/Contribution.png" alt="Player contribution screen" width="32%" /> <img src="Images/AllPositionsFilled.png" alt="All positions filled screen" width="32%" /> </p>
+
+Life Outside Work
+
+<p align="center"> <img src="Images/DP-Housing.png" alt="Housing system" width="32%" /> <img src="Images/DP-Transportation.png" alt="Transportation system" width="32%" /> <img src="Images/LoadGame.png" alt="Load game screen" width="32%" /> </p>
+
+Character Selection
+
+<p align="center"> <img src="Images/SelectEmployee.png" alt="Employee selection screen" width="45%" /> </p>
+
+Development Log
+
+This repository will be used to document progress, design changes, new systems, balancing decisions, screenshots, and major development milestones.
+
+About Tiny Rebellion Studios
+
+Definitely Productive is independently designed and developed by Tiny Rebellion Studios.
+
+Website: https://tinyrebellionstudios.com
+GitHub: https://github.com/jwellman1307
+
+License
+
+All code, writing, artwork, characters, concepts, and game assets are the property of Tiny Rebellion Studios unless otherwise stated.
+
+No permission is granted to copy, redistribute, modify, or commercially use this project or its assets.
